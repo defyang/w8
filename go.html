@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全跳转 - 8万导航</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f0f2f5; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .card { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); max-width: 480px; width: 90%; text-align: center; }
+        .icon { font-size: 56px; line-height: 1; margin-bottom: 20px; }
+        .title { font-size: 22px; font-weight: 600; color: #2c3e50; margin: 0 0 10px; }
+        .subtitle { font-size: 15px; color: #7f8c8d; margin: 0 0 24px; }
+        .url-box { background: #f8f9fa; border: 1px dashed #dcdfe6; padding: 12px 16px; border-radius: 8px; font-size: 14px; color: #34495e; word-break: break-all; margin-bottom: 24px; }
+        .notice { font-size: 13px; color: #7f8c8d; background: #fff8e6; padding: 12px; border-radius: 8px; text-align: left; margin-bottom: 30px; border-left: 4px solid #ffc107; line-height: 1.6;}
+        .btn { display: inline-block; background: #3498db; color: #fff; text-decoration: none; font-size: 16px; padding: 12px 32px; border-radius: 50px; font-weight: 500; transition: all 0.3s; box-shadow: 0 4px 12px rgba(52,152,219,0.3); }
+        .btn:hover { background: #2980b9; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(52,152,219,0.4); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"L6kjzzkestwUqLQK",ck:"L6kjzzkestwUqLQK"})</script>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">🛡️</div>
+        <h2 class="title">即将离开 8万导航</h2>
+        <p class="subtitle">您即将访问外部链接，请注意账号及财产安全</p>
+        <div class="url-box" id="target-url">加载中...</div>
+        <div class="notice">
+            <strong>免责声明：</strong>此链接由用户提交或程序自动收录，本站不对其安全性、准确性及合法性负责。请勿在陌生网站轻易透露个人隐私或进行交易。
+        </div>
+        <a href="#" id="jump-btn" class="btn">立即前往 (<span id="timer">5</span>s)</a>
+    </div>
+
+    <script>
+        function getQueryString(name) {
+            var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
+            var r = window.location.search.substr(1).match(reg);
+            if (r != null) return decodeURIComponent(r[2]);
+            return null;
+        }
+
+        var url = getQueryString('url');
+        var timerEl = document.getElementById('timer');
+        var btnEl = document.getElementById('jump-btn');
+        var urlEl = document.getElementById('target-url');
+
+        if (url) {
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'http://' + url;
+            }
+            urlEl.innerText = url;
+            btnEl.href = url;
+
+            var count = 5;
+            var interval = setInterval(function() {
+                count--;
+                timerEl.innerText = count;
+                if (count <= 0) {
+                    clearInterval(interval);
+                    window.location.href = url;
+                }
+            }, 1000);
+        } else {
+            urlEl.innerText = "错误：未获取到目标链接";
+            btnEl.innerText = "返回首页";
+            btnEl.href = "/";
+        }
+    </script>
+</body>
+</html>
